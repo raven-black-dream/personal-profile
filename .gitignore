@@ -24,3 +24,6 @@ vite.config.ts.timestamp-*
 
 # Dogfood QA artifacts (local only)
 dogfood-output/
+
+# Internal pipeline review files (local only)
+.factory/
