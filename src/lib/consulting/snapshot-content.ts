@@ -38,6 +38,8 @@
  *   - NOT a gate (coachable, and it is exactly what the build offer produces). A low
  *     score routes to the Audit as a sequencing constraint.
  *   - The paid Audit scorecard gains the same dimension, so free and paid stay parallel.
+ * 2026-12-22: the Audit and workshop offers were retired on 2026-11-07, so every result
+ *   now leads to the contact link and the per-band `href` is gone.
  * What changed in v0.3 (post-audit fixes — see
  * `Consultancy/docs/2026-07-02-snapshot-as-built-spec.md`):
  *   - df1's scored middle rescored 2 → 2.5 (the v0.2 rescale convention: a
@@ -365,9 +367,6 @@ export interface Band {
 	blurb: string;
 	/** The honest next step (routed copy). */
 	cta: string;
-	/** Where the result CTA points. Same-page anchors close the dialog and scroll;
-	 *  omitted = fall back to the fit-call link. */
-	href?: string;
 }
 
 // PLACEHOLDER bands & thresholds — Evan to calibrate. 75/50 held pending live
@@ -395,18 +394,16 @@ export const BANDS: Band[] = [
 		label: 'Ready to prioritise',
 		min: 50,
 		blurb:
-			'The pieces are mostly here, but they need sequencing: which bet first, what to skip, and a plan you can hand your team. That is exactly what the AI Readiness Audit produces.',
-		cta: 'See the AI Readiness Audit',
-		href: '#audit'
+			'The pieces are mostly here, but they need sequencing: which bet first, what to skip, and a plan you can hand your team. Picking that first bet is a good place to start a conversation.',
+		cta: 'Email me about where to start'
 	},
 	{
 		id: 'foundations-first',
 		label: 'Foundations first',
 		min: 0,
 		blurb:
-			'There is a real opportunity here, but a foundation needs to come first before an Audit would pay off. The most useful next step is closing that gap, often with a short, practical session.',
-		cta: 'See how a workshop could help',
-		href: '#workshops'
+			'There is a real opportunity here, but a foundation needs to come first. The most useful next step is closing that gap.',
+		cta: 'Email me about that first step'
 	}
 ];
 

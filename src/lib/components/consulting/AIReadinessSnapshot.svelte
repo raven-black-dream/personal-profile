@@ -156,12 +156,9 @@
 
 				<div class="flex flex-col gap-2 sm:flex-row">
 					<a
-						href={result.band.href ?? fitCallHref}
+						href={fitCallHref}
 						class="rounded-md bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
-						onclick={() => {
-							// Same-page anchors: close the dialog so the browser can scroll to the target.
-							if (result.band.href?.startsWith('#')) open = false;
-						}}>{result.band.cta}</a
+						>{result.band.cta}</a
 					>
 					<button
 						type="button"
