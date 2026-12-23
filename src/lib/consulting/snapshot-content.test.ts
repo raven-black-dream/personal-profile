@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { RUBRIC_VERSION, QUESTIONS, SNIPPETS } from './snapshot-content';
+import { BANDS, RUBRIC_VERSION, QUESTIONS, SNIPPETS } from './snapshot-content';
 import { questionsForBranch } from './scoring';
 
 describe('RUBRIC_VERSION', () => {
@@ -54,19 +54,24 @@ const LOW_COPY: Record<string, string> = {
 	'low:gr1':
 		'Mistakes here cost you something: rework at least, and possibly more. Keep a person checking every output until you’ve seen how often the AI gets your own work wrong, and put guardrails in place before anything runs on its own.',
 	'low:gr2':
-		'Sensitive or confidential data is involved, and keeping it inside controlled tools is the right setup. The next step is a written rule on what may go where, so that stays true as more people start using AI.',
+		'Sensitive or confidential data is involved, and keeping it inside controlled tools is the right setup. The next step is a written rule on what may go where, so that stays true as more people start using AI.'
 };
 
 describe('per-question weakness messages (v0.6)', () => {
 	it('has exactly the 14 low:<qid> keys with the approved copy', () => {
-		const lowKeys = Object.keys(SNIPPETS).filter((k) => k.startsWith('low:')).sort();
+		const lowKeys = Object.keys(SNIPPETS)
+			.filter((k) => k.startsWith('low:'))
+			.sort();
 		expect(lowKeys).toEqual(Object.keys(LOW_COPY).sort());
 		for (const [k, v] of Object.entries(LOW_COPY)) expect(SNIPPETS[k]).toBe(v);
 	});
 	it('every question with a non-top scored option has its low:<qid> key (AC5)', () => {
 		for (const q of QUESTIONS) {
-			const scores = q.options.map((o) => o.score).filter((s): s is number => typeof s === 'number');
-			if (scores.some((s) => s < Math.max(...scores))) expect(SNIPPETS[`low:${q.id}`]).toBeDefined();
+			const scores = q.options
+				.map((o) => o.score)
+				.filter((s): s is number => typeof s === 'number');
+			if (scores.some((s) => s < Math.max(...scores)))
+				expect(SNIPPETS[`low:${q.id}`]).toBeDefined();
 		}
 	});
 	it('the six dimension-level keys are gone (FR3)', () => {
@@ -97,5 +102,11 @@ describe('privacy cap, strong copy (v0.6)', () => {
 		const o = QUESTIONS.find((q) => q.id === 'gr2')!.options[0];
 		expect(o.cap).toBe('privacy');
 		expect(o.insight).toBe('flag:privacy');
+	});
+});
+
+describe('retired offers', () => {
+	it('no result mentions the Audit or the workshops', () => {
+		for (const band of BANDS) expect(`${band.blurb} ${band.cta}`).not.toMatch(/audit|workshop/i);
 	});
 });
